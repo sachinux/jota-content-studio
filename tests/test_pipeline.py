@@ -311,8 +311,9 @@ def test_transient_errors_retry_then_fail_at_the_limit(env, key):
     j = env.execute("SELECT * FROM analysis_jobs").fetchone()
     assert j["attempts"] == 1 and j["next_attempt_at"] > now.isoformat(timespec="seconds")
     assert aq.run_pending(env, client=boom, now=now) == []  # backing off
-    assert aq.run_pending(env, client=boom, now=now + timedelta(minutes=6)) == ["failed"]
-    assert env.execute("SELECT attempts, status FROM analysis_jobs").fetchone()[:] == (2, "failed")
+    assert aq.run_pending(env, client=boom, now=now + timedelta(minutes=6)) == ["queued"]  # second attempt, still allowed
+    assert aq.run_pending(env, client=boom, now=now + timedelta(minutes=12)) == ["failed"]
+    assert env.execute("SELECT attempts, status FROM analysis_jobs").fetchone()[:] == (3, "failed")
     assert aq.enqueue(env, [item(1)])["skipped"][0][1].startswith("failed earlier")
 
 
