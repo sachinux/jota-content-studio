@@ -5,6 +5,10 @@ import streamlit as st
 
 st.set_page_config(page_title="JOTA Content Studio", page_icon="\u25cf", layout="wide")
 
+from ui import gate  # noqa: E402
+
+gate.enforce()  # hosted copies ask for a password before anything runs; local runs skip this
+
 from jota import analysis_queue, learn  # noqa: E402
 from ui import create, explore, learnings, settings  # noqa: E402
 from ui.common import conn, header_html  # noqa: E402

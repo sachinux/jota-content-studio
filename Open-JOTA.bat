@@ -40,5 +40,5 @@ if not exist ".env" (
 )
 
 start "" "%URL%"
-".venv\Scripts\streamlit.exe" run app.py --server.port %PORT% --server.headless true
+".venv\Scripts\streamlit.exe" run app.py --server.port %PORT% --server.headless true --server.address 127.0.0.1
 pause

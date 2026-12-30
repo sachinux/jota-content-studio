@@ -14,7 +14,7 @@ if curl -s -o /dev/null "$URL/_stcore/health"; then
   open "$URL"; exit 0   # already running: just open it
 fi
 
-.venv/bin/streamlit run app.py --server.port "$PORT" --server.headless true >/tmp/jota-app.log 2>&1 &
+.venv/bin/streamlit run app.py --server.port "$PORT" --server.headless true --server.address 127.0.0.1 >/tmp/jota-app.log 2>&1 &
 APP=$!
 trap 'kill $APP 2>/dev/null' EXIT INT TERM HUP
 

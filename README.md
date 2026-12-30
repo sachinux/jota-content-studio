@@ -134,6 +134,26 @@ Limits (5 per discovery, 15 per day) are application limits. Change them in `con
 
 Windows was not tested by the author. The code has Windows branches (file lock, launcher) that run only there.
 
+## Host on Streamlit Community Cloud (optional)
+
+The app has no accounts, so a hosted copy is protected by one shared password. Without it a hosted copy refuses to run.
+
+1. Go to share.streamlit.io, sign in with GitHub, **Create app**, pick `sachinux/jota-content-studio`, branch `main`, main file `app.py`.
+2. **Advanced settings**: Python 3.12. In **Secrets** paste (your own values, never in chat or in git):
+   ```
+   JOTA_HOSTED = "1"
+   JOTA_APP_PASSWORD = "a long password only you know"
+   YOUTUBE_API_KEY = "..."
+   GEMINI_API_KEY = "..."
+   ```
+3. Deploy. Open the URL, enter the password.
+
+| Limit of the free host | Effect |
+|---|---|
+| Disk is wiped on restart or redeploy | Saved library, analyses and results disappear. Use the hosted copy for a demo, not as your notebook. |
+| App sleeps after inactivity | Background analysis stops while it sleeps. Open the app to wake it. |
+| Shared quota | Everyone with the password spends your YouTube and Gemini free quota. |
+
 ## Push to GitHub (from the Mac)
 
 ```bash

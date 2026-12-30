@@ -17,7 +17,8 @@ def test_theme_matches_the_brand_tokens():
     toml = (ROOT / ".streamlit" / "config.toml").read_text()
     for tok in ("#182416", "#F7F8F4", "#74816F", 'toolbarMode = "minimal"', 'baseRadius = "12px"'):
         assert tok in toml
-    assert 'address = "127.0.0.1"' in toml  # local-only binding is unchanged
+    for launcher in ("Open-JOTA.command", "Open-JOTA.bat"):  # local-only binding lives in the launchers, so a host can set its own
+        assert "--server.address 127.0.0.1" in (ROOT / launcher).read_text()
 
 
 def test_primary_action_is_lime_with_forest_text_not_white():
