@@ -153,7 +153,7 @@ def test_judge_ready_partial_failed():
 
 # ------------------------------------------------------------------ queue: limits, duplicates, restarts
 
-def test_pilot_then_five_per_discovery_then_daily_limit(env):
+def test_pilot_then_five_per_discovery_then_daily_limit(env, key):
     out = aq.enqueue(env, [item(i) for i in range(8)])
     assert out["pilot"] and out["queued"] == 1
     governance.mark_verified(env)
@@ -166,13 +166,13 @@ def test_pilot_then_five_per_discovery_then_daily_limit(env):
     assert env.execute("SELECT COUNT(*) FROM analysis_jobs").fetchone()[0] == 15
 
 
-def test_limits_are_configurable(env, monkeypatch):
+def test_limits_are_configurable(env, key, monkeypatch):
     monkeypatch.setenv("JOTA_ANALYSIS_PER_DISCOVERY", "2")
     governance.mark_verified(env)
     assert aq.enqueue(env, [item(i) for i in range(6)])["queued"] == 2
 
 
-def test_reruns_never_duplicate_a_video(env):
+def test_reruns_never_duplicate_a_video(env, key):
     governance.mark_verified(env)
     first = aq.enqueue(env, [item(1), item(2)])
     again = aq.enqueue(env, [item(1), item(2)])
@@ -180,7 +180,7 @@ def test_reruns_never_duplicate_a_video(env):
     assert env.execute("SELECT COUNT(*) FROM analysis_jobs").fetchone()[0] == 2
 
 
-def test_auto_saved_videos_are_hidden_until_kept(env):
+def test_auto_saved_videos_are_hidden_until_kept(env, key):
     governance.mark_verified(env)
     aq.enqueue(env, [item(1)])
     ref = learn.list_refs(env)[0]
@@ -330,7 +330,7 @@ def test_restart_recovers_a_half_finished_job_without_losing_it(env, key):
     assert c2.execute("SELECT COUNT(*) FROM analyses").fetchone()[0] == 1
 
 
-def test_two_workers_cannot_claim_the_same_job(env):
+def test_two_workers_cannot_claim_the_same_job(env, key):
     governance.mark_verified(env)
     aq.enqueue(env, [item(1)])
     assert aq.claim(env) is not None and aq.claim(env) is None
