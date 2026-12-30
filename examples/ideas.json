@@ -1,0 +1,173 @@
+{
+  "packet_id": "TEST-01",
+  "goal": "emotion",
+  "product": "JOTA biscuits",
+  "analyses": [
+    {
+      "source_id": "S1",
+      "evidence": [
+        "viewing_notes"
+      ],
+      "observation": "One person leaves a larger portion.",
+      "hypothesis": "An unequal split may express care.",
+      "unknown": "No performance or footage available."
+    }
+  ],
+  "shortlist": [
+    {
+      "format_id": "47",
+      "hook": "Tere liye bada wala."
+    },
+    {
+      "format_id": "36",
+      "hook": "Last biscuit? Mera hai."
+    },
+    {
+      "format_id": "15",
+      "hook": "Raat ke 11 baje, do plates."
+    },
+    {
+      "format_id": "45",
+      "hook": "Equal halves, apparently."
+    },
+    {
+      "format_id": "31",
+      "hook": "Nobody admits who left the bigger piece."
+    }
+  ],
+  "ideas": [
+    {
+      "id": "I1",
+      "source_ids": [
+        "S1"
+      ],
+      "format_id": "47",
+      "hook": "Tere liye bada wala.",
+      "title": "The bigger half",
+      "emotion": "Affection",
+      "why_goal": "A small sacrifice makes everyday care visible.",
+      "viewer_response": "Remember a sibling and send them the post.",
+      "format_fit": "A tiny letter turns unequal halves into a private message.",
+      "truth_used": "JOTA biscuits are the chosen product",
+      "product_role": "The biscuit is the thing one sibling shares.",
+      "brand_cue": "JOTA pack corner beside the smaller piece",
+      "why_medium": "Both portions and the note can be read together.",
+      "caption": "Tu bolta tha dono equal hain. Mujhe pata tha.",
+      "effort": "easy",
+      "props": [
+        "Biscuit pack",
+        "Two plates",
+        "Handwritten note"
+      ],
+      "check": "After 48 hours, read replies for sibling memories. Shares alone cannot confirm affection.",
+      "medium": "static",
+      "static": {
+        "headline": "Tere liye bada wala.",
+        "focal_point": "The larger biscuit half",
+        "layout": "4:5 overhead. Larger piece and note above, smaller half with pack below.",
+        "light_and_colour": "Warm window light, green tabletop, ivory plates.",
+        "alt_text": "A broken biscuit on two plates. The larger piece has a note saying the bigger one is for you."
+      }
+    },
+    {
+      "id": "I2",
+      "source_ids": [
+        "S1"
+      ],
+      "format_id": "36",
+      "hook": "Last biscuit? Mera hai.",
+      "title": "Equal after all",
+      "emotion": "Affection",
+      "why_goal": "A mock quarrel ends in reciprocal care.",
+      "viewer_response": "Recall how a sibling pretends to be selfish.",
+      "format_fit": "A comic reversal reveals affection without a speech.",
+      "truth_used": "JOTA biscuits are the chosen product",
+      "product_role": "The biscuit changes hands twice.",
+      "brand_cue": "Open JOTA pack between two plates",
+      "why_medium": "The second sibling must see and respond to the first gesture.",
+      "caption": "Ladai roz ki. Hissa aadha aadha.",
+      "effort": "easy",
+      "props": [
+        "Biscuit pack",
+        "Plates",
+        "Keys"
+      ],
+      "check": "After 48 hours, read replies for sibling memories. Shares alone cannot confirm affection.",
+      "medium": "video",
+      "video": {
+        "duration_s": 18,
+        "shots": [
+          {
+            "start_s": 0,
+            "end_s": 2,
+            "framing": "Close",
+            "action": "Grab the biscuit",
+            "words": "Last biscuit? Mera hai.",
+            "sound": "Dry dialogue"
+          },
+          {
+            "start_s": 2,
+            "end_s": 8,
+            "framing": "Medium",
+            "action": "Look towards the door and hesitate.",
+            "words": "None",
+            "sound": "Key turns"
+          },
+          {
+            "start_s": 8,
+            "end_s": 10,
+            "framing": "Overhead",
+            "action": "Break biscuit and slide larger half away.",
+            "words": "None",
+            "sound": "Snap"
+          },
+          {
+            "start_s": 10,
+            "end_s": 18,
+            "framing": "Overhead",
+            "action": "A second hand splits off a crumb to make the halves equal.",
+            "words": "Aadha aadha.",
+            "sound": "Plate slides"
+          }
+        ],
+        "music": {
+          "mood": "Warm and teasing",
+          "genre": "Acoustic swing",
+          "bpm_min": 84,
+          "bpm_max": 92,
+          "search_terms": [
+            "gentle brushed swing instrumental",
+            "playful acoustic kitchen"
+          ],
+          "cues": [
+            {
+              "second": 2,
+              "kind": "start",
+              "action": "Enter under keys"
+            },
+            {
+              "second": 8,
+              "kind": "change",
+              "action": "Pause for snap"
+            },
+            {
+              "second": 10,
+              "kind": "change",
+              "action": "Resume softly under action"
+            },
+            {
+              "second": 17,
+              "kind": "exit",
+              "action": "Fade by 18s"
+            }
+          ],
+          "ambient_fallback": "Use keys, snap and sliding plates."
+        },
+        "final_frame": "Two equal portions on either side of the pack.",
+        "muted_story": "Subtitle the opening line. Show the second hand and both plates in one frame."
+      }
+    }
+  ],
+  "recommended_id": "I1",
+  "decision_reason": "The first idea needs only one person. Two distinct concepts survive. The remaining hooks repeat the same beat."
+}

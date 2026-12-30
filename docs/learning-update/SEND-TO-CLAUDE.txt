@@ -1,0 +1,7 @@
+Continue my existing JOTA project. Read the files inside learning-update, starting with LEARNING.md and API-SETUP.md. Apply this as version 1.2. Preserve working features, data and uncommitted work. Do not restart.
+
+My first goal is to learn how content works from the videos I consume. Make Explore the default. Never require a product, marketing goal, search keyword, link or notes before public discovery. Also let me quickly save an Instagram Reel I watched, with a reaction or “I liked it but don’t know why”. Let me learn from it without having to create a post.
+
+Inspect current discovery and storage code. Reuse or integrate the supplied Python adapter. Keep automatic YouTube discovery mandatory and Instagram status honest. Do not buy anything, run a paid actor, request secrets in chat or call a paid model. Use my current interactive Claude Code session for file-based learning. Preserve the existing separate Create flow, all 50 formats and one medium per idea. Only require product and a user-confirmed goal when creating for JOTA.
+
+Update the existing project instructions and tests. Run offline checks, launch the app locally and test a real search if a local key exists. Report exactly what is live, fixture-tested or blocked. If the key is absent, continue with all independent work and give me the exact local setup steps. Do not mark a connector live until verified.

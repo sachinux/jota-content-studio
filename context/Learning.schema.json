@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "needs_observation",
+        "lesson"
+      ]
+    },
+    "reaction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "maxItems": 5
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "maxItems": 2
+    },
+    "possible_goals": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "maxItems": 2
+    },
+    "lesson": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "transfer": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "exercise": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "session_id",
+    "reference_id",
+    "status",
+    "reaction",
+    "observations",
+    "hypotheses",
+    "possible_goals",
+    "lesson",
+    "transfer",
+    "exercise",
+    "question"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "status": {
+        "const": "needs_observation"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "observations": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxItems": 0
+      },
+      "hypotheses": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxItems": 0
+      },
+      "possible_goals": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maxItems": 0
+      },
+      "lesson": {
+        "type": "null"
+      },
+      "transfer": {
+        "type": "null"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "observations": {
+        "minItems": 1
+      },
+      "hypotheses": {
+        "minItems": 2
+      },
+      "lesson": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

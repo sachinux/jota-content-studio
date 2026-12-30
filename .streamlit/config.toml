@@ -1,0 +1,24 @@
+[server]
+address = "127.0.0.1"
+headless = true
+enableCORS = true
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false
+serverAddress = "127.0.0.1"
+
+[client]
+toolbarMode = "minimal"
+
+# JOTA tokens (docs/design/tokens.css). Lime action buttons and the interpretation panel are scoped CSS in app.py.
+[theme]
+base = "light"
+primaryColor = "#182416"
+backgroundColor = "#F7F8F4"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#182416"
+borderColor = "#74816F"
+baseRadius = "12px"
+font = "Outfit, system-ui, sans-serif"
+headingFont = "Sora, Outfit, system-ui, sans-serif"

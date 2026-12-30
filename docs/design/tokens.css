@@ -1,0 +1,30 @@
+/* Scoped design reference. Apply only after design review. */
+.jota-studio {
+  --forest: #182416;
+  --lime: #C8F16A;
+  --lilac: #9B83E8;
+  --canvas: #F7F8F4;
+  --surface: #FFFFFF;
+  --muted: #52614F;
+  --divider: #DCE2D8;
+  --control-border: #74816F;
+  --interpretation: #F0EBFF;
+  --accent-ink: #543988;
+  --error: #922F27;
+  --heading: Sora, system-ui, sans-serif;
+  --body: Outfit, system-ui, sans-serif;
+  --space: 4px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --max-width: 1200px;
+  --control-radius: 12px;
+  --media-radius: 16px;
+  --panel-radius: 20px;
+  --hit-area: 44px;
+  --duration: 160ms;
+  font: 400 1rem/1.5 var(--body);
+  color: var(--forest);
+  background: var(--canvas);
+}
+.jota-studio :focus-visible {outline: 3px solid var(--accent-ink); outline-offset: 3px; box-shadow: 0 0 0 3px white;}
+.jota-studio .primary {min-height:var(--hit-area); background:var(--lime); color:var(--forest); border:1px solid var(--forest); border-radius:var(--control-radius); padding:10px 16px; font-weight:600;}
+@media(prefers-reduced-motion:reduce){.jota-studio{--duration:0ms}}

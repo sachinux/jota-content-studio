@@ -1,0 +1,93 @@
+{
+  "session_id": "example-01",
+  "reference_id": "R1",
+  "status": "breakdown",
+  "summary": "Three of fourteen dimensions rest on your notes. The rest need a rewatch.",
+  "dimensions": {
+    "hook": {
+      "basis": "your_notes",
+      "finding": "The opening gesture is a brother hiding the biscuit.",
+      "evidence": "the brother hides the biscuit",
+      "follow_up": ""
+    },
+    "psychology": {
+      "basis": "unknown",
+      "finding": "",
+      "evidence": "",
+      "follow_up": "What did you notice about this on a rewatch?"
+    },
+    "emotional_triggers": {
+      "basis": "assumption",
+      "finding": "Unspoken generosity between siblings may trigger affection.",
+      "evidence": "",
+      "follow_up": "Did you think of a sibling while watching?"
+    },
+    "curiosity": {
+      "basis": "unknown",
+      "finding": "",
+      "evidence": "",
+      "follow_up": "What did you notice about this on a rewatch?"
+    },
+    "storytelling": {
+      "basis": "your_notes",
+      "finding": "A reversal: hiding first, then sliding the larger half back.",
+      "evidence": "then slides the larger half back",
+      "follow_up": ""
+    },
+    "visual_composition": {
+      "basis": "unknown",
+      "finding": "",
+      "evidence": "",
+      "follow_up": "What did you notice about this on a rewatch?"
+    },
+    "camera_movement": {
+      "basis": "unknown",
+      "finding": "",
+      "evidence": "",
+      "follow_up": "What did you notice about this on a rewatch?"
+    },
+    "editing_pacing": {
+      "basis": "unknown",
+      "finding": "",
+      "evidence": "",
+      "follow_up": "What did you notice about this on a rewatch?"
+    },
+    "music_sound": {
+      "basis": "unknown",
+      "finding": "",
+      "evidence": "",
+      "follow_up": "What did you notice about this on a rewatch?"
+    },
+    "cultural_relevance": {
+      "basis": "unknown",
+      "finding": "",
+      "evidence": "",
+      "follow_up": "What did you notice about this on a rewatch?"
+    },
+    "retention_potential": {
+      "basis": "unknown",
+      "finding": "",
+      "evidence": "",
+      "follow_up": "What did you notice about this on a rewatch?"
+    },
+    "shareability": {
+      "basis": "unknown",
+      "finding": "",
+      "evidence": "",
+      "follow_up": "What did you notice about this on a rewatch?"
+    },
+    "marketing_objective": {
+      "basis": "unknown",
+      "finding": "",
+      "evidence": "",
+      "follow_up": "What did you notice about this on a rewatch?"
+    },
+    "creative_takeaway": {
+      "basis": "your_notes",
+      "finding": "An action that reverses an earlier gesture can show care without words.",
+      "evidence": "hides the biscuit, then slides the larger half back",
+      "follow_up": ""
+    }
+  },
+  "next_question": "What did you hear in the first two seconds?"
+}

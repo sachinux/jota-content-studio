@@ -1,0 +1,360 @@
+{
+ "status": "analysed",
+ "unavailable_reason": null,
+ "duration_seconds": 28,
+ "language": "hi",
+ "summary": "A street vendor prepares a spicy Manchurian roll on a tawa, starting with dough preparation, rolling, cooking the flatbread, adding Manchurian gravy, vegetables, sauces, and wrapping it for serving.",
+ "scenes": [
+  {
+   "start": "0:00",
+   "end": "0:01",
+   "what": "Vendor displays finished rolls",
+   "subjects": [
+    "Vendor"
+   ],
+   "action": "Vendor holds up four different finished rolls toward the camera.",
+   "dialogue": null,
+   "environment": "Street food stall front"
+  },
+  {
+   "start": "0:01",
+   "end": "0:03",
+   "what": "Preparing dough and flour",
+   "subjects": [
+    "Vendor's hands"
+   ],
+   "action": "Vendor flattens dough balls in a bowl of flour.",
+   "dialogue": null,
+   "environment": "Prep counter"
+  },
+  {
+   "start": "0:03",
+   "end": "0:05",
+   "what": "Rolling out dough",
+   "subjects": [
+    "Vendor"
+   ],
+   "action": "Vendor rolls out the dough flat using a rolling pin on a dusted surface.",
+   "dialogue": null,
+   "environment": "Prep counter"
+  },
+  {
+   "start": "0:05",
+   "end": "0:07",
+   "what": "Placing flatbread on tawa",
+   "subjects": [
+    "Vendor"
+   ],
+   "action": "Vendor flips the flattened dough onto a hot griddle (tawa).",
+   "dialogue": null,
+   "environment": "Street food stall griddle station"
+  },
+  {
+   "start": "0:07",
+   "end": "0:10",
+   "what": "Cooking flatbread with oil",
+   "subjects": [
+    "Vendor"
+   ],
+   "action": "Vendor adds oil and flips the flatbread to cook both sides on the tawa.",
+   "dialogue": null,
+   "environment": "Street food stall griddle station"
+  },
+  {
+   "start": "0:10",
+   "end": "0:11",
+   "what": "Managing multiple flatbreads",
+   "subjects": [
+    "Vendor"
+   ],
+   "action": "Vendor manages two flatbreads simultaneously on the large tawa.",
+   "dialogue": null,
+   "environment": "Street food stall griddle station"
+  },
+  {
+   "start": "0:11",
+   "end": "0:13",
+   "what": "Adding Manchurian gravy",
+   "subjects": [
+    "Vendor's hands",
+    "Cooked flatbread"
+   ],
+   "action": "Vendor spoons dark Manchurian gravy and balls onto the cooked flatbread.",
+   "dialogue": null,
+   "environment": "Street food stall"
+  },
+  {
+   "start": "0:13",
+   "end": "0:15",
+   "what": "Adding shredded carrots and onions",
+   "subjects": [
+    "Vendor's hands"
+   ],
+   "action": "Vendor layers shredded carrots and sliced onions onto the filling.",
+   "dialogue": null,
+   "environment": "Street food stall"
+  },
+  {
+   "start": "0:15",
+   "end": "0:20",
+   "what": "Squeezing sauces",
+   "subjects": [
+    "Vendor's hands"
+   ],
+   "action": "Vendor squeezes green chutney, mayonnaise, red ketchup, and dark sauce over the roll.",
+   "dialogue": null,
+   "environment": "Street food stall"
+  },
+  {
+   "start": "0:20",
+   "end": "0:23",
+   "what": "Folding and wrapping the roll",
+   "subjects": [
+    "Vendor's hands"
+   ],
+   "action": "Vendor folds the flatbread tightly around the filling.",
+   "dialogue": null,
+   "environment": "Street food stall"
+  },
+  {
+   "start": "0:23",
+   "end": "0:26",
+   "what": "Wrapping in paper",
+   "subjects": [
+    "Vendor"
+   ],
+   "action": "Vendor wraps the rolled item in branded paper and twists the ends.",
+   "dialogue": null,
+   "environment": "Street food stall"
+  },
+  {
+   "start": "0:26",
+   "end": "0:28",
+   "what": "Showing final packaged roll",
+   "subjects": [
+    "Hand holding roll"
+   ],
+   "action": "A hand lifts up the finished wrapped roll to show the final product.",
+   "dialogue": null,
+   "environment": "Street food stall exterior"
+  }
+ ],
+ "opening": {
+  "basis": "OBSERVED",
+  "text": "Vendor presents four finished rolls directly to the camera with text overlay stating price and item name.",
+  "t": "0:00-0:01",
+  "quote": null
+ },
+ "closing": {
+  "basis": "OBSERVED",
+  "text": "Close-up shot of the finished wrapped Manchurian roll held up against an outdoor background.",
+  "t": "0:26-0:28",
+  "quote": null
+ },
+ "why_interesting": [
+  {
+   "basis": "OBSERVED",
+   "text": "Rapid sequence of food assembly showing multiple layers of ingredients like Manchurian balls, vegetables, and various sauces.",
+   "t": "0:11-0:21",
+   "quote": null
+  },
+  {
+   "basis": "OBSERVED",
+   "text": "Clear price point displayed upfront at ₹80/- making the food item seem accessible.",
+   "t": "0:00",
+   "quote": null
+  }
+ ],
+ "attention": {
+  "opening_hook": {
+   "basis": "OBSERVED",
+   "text": "Showing multiple completed rolls right at the start alongside text overlay mentioning price.",
+   "t": "0:00-0:01",
+   "quote": null
+  },
+  "curiosity_gap": {
+   "basis": "INFERRED",
+   "text": "Viewers watch to see how a Manchurian ball fits inside a flatbread roll.",
+   "t": "0:00-0:13",
+   "quote": null
+  },
+  "pattern_interruption": {
+   "basis": "OBSERVED",
+   "text": "Quick transition from dough preparation straight to holding finished rolls.",
+   "t": "0:00-0:01",
+   "quote": null
+  },
+  "anticipation": {
+   "basis": "INFERRED",
+   "text": "Building desire as multiple sauces are layered onto the filling.",
+   "t": "0:15-0:20",
+   "quote": null
+  },
+  "emotional_payoff": {
+   "basis": "OBSERVED",
+   "text": "Final shot of the fully wrapped, ready-to-eat roll.",
+   "t": "0:26-0:28",
+   "quote": null
+  },
+  "rewatch_potential": {
+   "basis": "INFERRED",
+   "text": "Viewers may rewatch to check the exact types of sauces added during assembly.",
+   "t": "0:15-0:21",
+   "quote": null
+  }
+ },
+ "psychology": {
+  "primary_emotion": {
+   "basis": "INFERRED",
+   "text": "Appetite appeal",
+   "t": null,
+   "quote": null
+  },
+  "secondary_emotions": [
+   {
+    "basis": "INFERRED",
+    "text": "Curiosity",
+    "t": null,
+    "quote": null
+   },
+   {
+    "basis": "INFERRED",
+    "text": "Satisfaction",
+    "t": null,
+    "quote": null
+   }
+  ],
+  "triggers": [
+   {
+    "basis": "INFERRED",
+    "text": "Visual craving triggered by food preparation close-ups",
+    "t": null,
+    "quote": null
+   },
+   {
+    "basis": "INFERRED",
+    "text": "Value perception triggered by affordable pricing",
+    "t": null,
+    "quote": null
+   }
+  ],
+  "human_behaviour": {
+   "basis": "INFERRED",
+   "text": "Pausing scroll to watch street food preparation videos.",
+   "t": null,
+   "quote": null
+  },
+  "cultural_relevance": {
+   "basis": "INFERRED",
+   "text": "Popularity of Indo-Chinese fusion street food in urban Indian markets.",
+   "t": null,
+   "quote": null
+  },
+  "relatability": {
+   "basis": "INFERRED",
+   "text": "Familiarity with local street food vendors and roll stalls.",
+   "t": null,
+   "quote": null
+  },
+  "sharing_motivation": {
+   "basis": "INFERRED",
+   "text": "Tagging friends to plan a food visit.",
+   "t": null,
+   "quote": null
+  }
+ },
+ "execution": {
+  "storytelling_structure": {
+   "basis": "OBSERVED",
+   "text": "Step-by-step process from raw dough to finished wrapped roll.",
+   "t": "0:01-0:27",
+   "quote": null
+  },
+  "camera": {
+   "basis": "OBSERVED",
+   "text": "Close-up, steady angles focused on the vendor's hands and the cooking surface.",
+   "t": "0:01-0:27",
+   "quote": null
+  },
+  "composition_lighting": {
+   "basis": "OBSERVED",
+   "text": "Natural daylight illuminating an open-air street food stall.",
+   "t": "0:00-0:28",
+   "quote": null
+  },
+  "editing_pacing": {
+   "basis": "OBSERVED",
+   "text": "Fast cuts aligned with actions, maintaining high speed throughout.",
+   "t": "0:01-0:28",
+   "quote": null
+  },
+  "sound_music_silence": {
+   "basis": "OBSERVED",
+   "text": "Upbeat background music track playing throughout the video.",
+   "t": "0:00-0:28",
+   "quote": null
+  },
+  "typography_hierarchy": {
+   "basis": "OBSERVED",
+   "text": "Bold text overlay at the top with emojis indicating price and dish name.",
+   "t": "0:00-0:01",
+   "quote": null
+  },
+  "production_complexity": {
+   "level": "Low",
+   "insight": {
+    "basis": "OBSERVED",
+    "text": "Single camera setup capturing street food preparation with basic text overlay.",
+    "t": "0:00-0:28",
+    "quote": null
+   }
+  }
+ },
+ "audience": {
+  "comments_analysed": 0,
+  "recurring_reactions": [],
+  "emotional_responses": [],
+  "purchase_intent": [],
+  "tagging_sharing": [],
+  "predictions": [
+   {
+    "basis": "RECOMMENDED",
+    "text": "Viewers are likely to comment on the price and location of the stall.",
+    "t": null,
+    "quote": null
+   },
+   {
+    "basis": "RECOMMENDED",
+    "text": "Food enthusiasts may tag friends to try this dish.",
+    "t": null,
+    "quote": null
+   }
+  ]
+ },
+ "lessons": [
+  {
+   "technique": "Result-First Hook",
+   "what_creator_did": "Showed the finished product in the very first second before cutting to the preparation steps.",
+   "timestamp": "0:00-0:01",
+   "why_it_might_work": "Captures viewer attention immediately by displaying the final appetizing result.",
+   "how_to_practise": "Start your food videos with a 1-second clip of the best-looking final dish.",
+   "difficulty": "Easy"
+  },
+  {
+   "technique": "Close-Up Assembly Sequence",
+   "what_creator_did": "Used tight framing on hands adding fillings, sauces, and wrapping the roll.",
+   "timestamp": "0:11-0:22",
+   "why_it_might_work": "Enhances sensory appeal by focusing clearly on texture changes and sauce layering.",
+   "how_to_practise": "Keep your camera close to the action when ingredients are being combined.",
+   "difficulty": "Medium"
+  },
+  {
+   "technique": "Clear Price Callout",
+   "what_creator_did": "Included the price prominently in the on-screen text right at the beginning.",
+   "timestamp": "0:00",
+   "why_it_might_work": "Addresses viewer curiosity about affordability instantly, boosting perceived value.",
+   "how_to_practise": "Add clear text overlays mentioning the price of the dish in the opening frame.",
+   "difficulty": "Easy"
+  }
+ ]
+}

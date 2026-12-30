@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JOTA creative analysis v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "unavailable_reason", "duration_seconds", "language", "sections", "jota_opportunities"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "status": {"enum": ["analysed", "unavailable"]},
+    "unavailable_reason": {"type": ["string", "null"], "maxLength": 200},
+    "duration_seconds": {"type": ["integer", "null"], "minimum": 1, "maximum": 180},
+    "language": {"type": "string", "maxLength": 40},
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["content_summary", "timestamped_observations", "opening_hook", "attention_mechanisms", "emotional_journey",
+                   "psychological_triggers", "storytelling_framework", "cinematography_composition", "editing_pacing", "music_sound",
+                   "cultural_relevance", "sharing_motivation", "possible_marketing_objective", "creative_lessons"],
+      "properties": {
+        "content_summary": {"$ref": "#/$defs/list_1_1"},
+        "timestamped_observations": {"$ref": "#/$defs/list_3_6"},
+        "opening_hook": {"$ref": "#/$defs/list_1_1"},
+        "attention_mechanisms": {"$ref": "#/$defs/list_1_2"},
+        "emotional_journey": {"$ref": "#/$defs/list_1_2"},
+        "psychological_triggers": {"$ref": "#/$defs/list_1_2"},
+        "storytelling_framework": {"$ref": "#/$defs/list_1_1"},
+        "cinematography_composition": {"$ref": "#/$defs/list_1_2"},
+        "editing_pacing": {"$ref": "#/$defs/list_1_2"},
+        "music_sound": {"$ref": "#/$defs/list_1_2"},
+        "cultural_relevance": {"$ref": "#/$defs/list_1_2"},
+        "sharing_motivation": {"$ref": "#/$defs/list_1_2"},
+        "possible_marketing_objective": {"$ref": "#/$defs/list_1_2"},
+        "creative_lessons": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"$ref": "#/$defs/insight"}}
+      }
+    },
+    "jota_opportunities": {
+      "type": "array", "maxItems": 3,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["goal", "format_id", "why_it_fits", "caution"],
+        "properties": {
+          "goal": {"enum": ["awareness", "attention", "product_promotion", "emotion"]},
+          "format_id": {"type": "string", "pattern": "^[0-9]{2}$"},
+          "why_it_fits": {"type": "string", "minLength": 5, "maxLength": 300},
+          "caution": {"type": "string", "minLength": 3, "maxLength": 200}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "list_1_1": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"$ref": "#/$defs/insight"}},
+    "list_1_2": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"$ref": "#/$defs/insight"}},
+    "list_3_6": {"type": "array", "minItems": 3, "maxItems": 6, "items": {"$ref": "#/$defs/insight"}},
+    "insight": {
+      "type": "object", "additionalProperties": false,
+      "required": ["insight", "classification", "evidence", "timestamp", "confidence", "confidence_reason", "alternative_explanation", "creative_takeaway"],
+      "properties": {
+        "insight": {"type": "string", "minLength": 3, "maxLength": 400},
+        "classification": {"enum": ["OBSERVED", "EVIDENCED", "INFERRED", "RECOMMENDED", "UNKNOWN"]},
+        "evidence": {"type": "string", "maxLength": 300},
+        "timestamp": {"type": ["string", "null"], "pattern": "^\\d{1,2}:\\d{2}(-\\d{1,2}:\\d{2})?$"},
+        "confidence": {"enum": ["High", "Medium", "Low"]},
+        "confidence_reason": {"type": "string", "minLength": 3, "maxLength": 200},
+        "alternative_explanation": {"type": "string", "maxLength": 250},
+        "creative_takeaway": {"type": "string", "maxLength": 300}
+      }
+    }
+  }
+}

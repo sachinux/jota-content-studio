@@ -1,0 +1,209 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "JOTA adaptation",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "goal",
+  "product",
+  "concepts"
+ ],
+ "properties": {
+  "goal": {
+   "type": "string"
+  },
+  "product": {
+   "type": "string"
+  },
+  "concepts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "format",
+     "marketing_objective",
+     "creative_concept",
+     "psychological_mechanism",
+     "medium",
+     "medium_reason",
+     "opening_hook",
+     "script_or_composition",
+     "visual_direction",
+     "music",
+     "production_requirements",
+     "expected_audience_response",
+     "success_metrics",
+     "originality_note"
+    ],
+    "properties": {
+     "format": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "marketing_objective": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+     },
+     "creative_concept": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "psychological_mechanism": {
+      "$ref": "#/$defs/insight"
+     },
+     "medium": {
+      "enum": [
+       "Static",
+       "Video"
+      ]
+     },
+     "medium_reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "opening_hook": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "script_or_composition": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 900
+     },
+     "visual_direction": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "music": {
+      "anyOf": [
+       {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "mood",
+         "genre",
+         "bpm",
+         "timing"
+        ],
+        "properties": {
+         "mood": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+         },
+         "genre": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+         },
+         "bpm": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 200
+         },
+         "timing": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+         }
+        }
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "production_requirements": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "expected_audience_response": {
+      "$ref": "#/$defs/insight"
+     },
+     "success_metrics": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "metric",
+        "how_measured"
+       ],
+       "properties": {
+        "metric": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 80
+        },
+        "how_measured": {
+         "type": "string",
+         "minLength": 1,
+         "maxLength": 400
+        }
+       }
+      },
+      "minItems": 1,
+      "maxItems": 4
+     },
+     "originality_note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 3
+  }
+ },
+ "$defs": {
+  "insight": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "basis",
+    "text",
+    "t",
+    "quote"
+   ],
+   "properties": {
+    "basis": {
+     "enum": [
+      "OBSERVED",
+      "EVIDENCED",
+      "INFERRED",
+      "RECOMMENDED",
+      "UNKNOWN"
+     ]
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    },
+    "t": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{1,2}:\\d{2}(-\\d{1,2}:\\d{2})?$"
+    },
+    "quote": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 240
+    }
+   }
+  }
+ }
+}

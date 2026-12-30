@@ -1,0 +1,10 @@
+Pause implementation. This is an audit and design request for the existing JOTA Content Studio. Read docs/design/GUIDELINES.md, the visual PDF and tokens.css, then inspect the actual app, its current instructions and the latest learning update. Respect uncommitted work. Do not rebuild, edit production code, migrate data, install anything, call paid services or publish.
+
+Use BOTH the Design Agent and the UX/UI Pro Max agent. Check which agents or skills are actually installed and report their exact names. If UX/UI Pro Max is a skill, invoke it in the UX review. If one is unavailable, say which and perform that review manually. Never claim an unavailable agent ran.
+
+1. Ask the Design Agent to review hierarchy, brand, references, layout, typography and components. Request a desktop Explore view and mobile reaction, lesson, goal selection and idea-detail views using one consistent example.
+2. Ask the UX/UI Pro Max agent to independently walk the existing app as a beginner. Test discovery without input, saving a Reel, “I liked it but don’t know why”, returning later, evidence gaps, the Claude handoff, goal selection and output review. Check keyboard, contrast, responsive behaviour and error recovery.
+3. Reconcile their recommendations against the guidelines. Keep Explore as the default. Preserve a direct Create route. Make a lesson a complete stopping point. Show one prominent next action per task. Keep limitations visible.
+4. Return a screen inventory, a current-versus-proposed disclosure table, annotated mockups, a reusable component and token map, the five biggest usability issues with evidence, and the smallest implementation sequence. Label proposed, observed and unverified states. Use actual repository paths. If running the app is impossible, distinguish code inspection from a tested interaction.
+
+Keep this a design review. Present the proposal to me and wait for approval before changing the working app.

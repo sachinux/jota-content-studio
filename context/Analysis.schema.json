@@ -1,0 +1,442 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "JOTA video analysis",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "status",
+  "unavailable_reason",
+  "duration_seconds",
+  "language"
+ ],
+ "properties": {
+  "status": {
+   "enum": [
+    "analysed",
+    "unavailable"
+   ]
+  },
+  "unavailable_reason": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 300
+  },
+  "duration_seconds": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 1,
+   "maximum": 43200
+  },
+  "language": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 40
+  },
+  "summary": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 500
+  },
+  "scenes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "start",
+     "end",
+     "what",
+     "subjects",
+     "action",
+     "dialogue",
+     "environment"
+    ],
+    "properties": {
+     "start": {
+      "type": "string",
+      "pattern": "^\\d{1,2}:\\d{2}$"
+     },
+     "end": {
+      "type": "string",
+      "pattern": "^\\d{1,2}:\\d{2}$"
+     },
+     "what": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "subjects": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 80
+      },
+      "minItems": 0,
+      "maxItems": 5
+     },
+     "action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "dialogue": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 300
+     },
+     "environment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 12
+  },
+  "opening": {
+   "$ref": "#/$defs/insight"
+  },
+  "closing": {
+   "$ref": "#/$defs/insight"
+  },
+  "why_interesting": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/insight"
+   },
+   "minItems": 1,
+   "maxItems": 3
+  },
+  "attention": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "opening_hook",
+    "curiosity_gap",
+    "pattern_interruption",
+    "anticipation",
+    "emotional_payoff",
+    "rewatch_potential"
+   ],
+   "properties": {
+    "opening_hook": {
+     "$ref": "#/$defs/insight"
+    },
+    "curiosity_gap": {
+     "$ref": "#/$defs/insight"
+    },
+    "pattern_interruption": {
+     "$ref": "#/$defs/insight"
+    },
+    "anticipation": {
+     "$ref": "#/$defs/insight"
+    },
+    "emotional_payoff": {
+     "$ref": "#/$defs/insight"
+    },
+    "rewatch_potential": {
+     "$ref": "#/$defs/insight"
+    }
+   }
+  },
+  "psychology": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "primary_emotion",
+    "secondary_emotions",
+    "triggers",
+    "human_behaviour",
+    "cultural_relevance",
+    "relatability",
+    "sharing_motivation"
+   ],
+   "properties": {
+    "primary_emotion": {
+     "$ref": "#/$defs/insight"
+    },
+    "secondary_emotions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/insight"
+     },
+     "minItems": 0,
+     "maxItems": 3
+    },
+    "triggers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/insight"
+     },
+     "minItems": 1,
+     "maxItems": 4
+    },
+    "human_behaviour": {
+     "$ref": "#/$defs/insight"
+    },
+    "cultural_relevance": {
+     "$ref": "#/$defs/insight"
+    },
+    "relatability": {
+     "$ref": "#/$defs/insight"
+    },
+    "sharing_motivation": {
+     "$ref": "#/$defs/insight"
+    }
+   }
+  },
+  "execution": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "storytelling_structure",
+    "camera",
+    "composition_lighting",
+    "editing_pacing",
+    "sound_music_silence",
+    "typography_hierarchy",
+    "production_complexity"
+   ],
+   "properties": {
+    "storytelling_structure": {
+     "$ref": "#/$defs/insight"
+    },
+    "camera": {
+     "$ref": "#/$defs/insight"
+    },
+    "composition_lighting": {
+     "$ref": "#/$defs/insight"
+    },
+    "editing_pacing": {
+     "$ref": "#/$defs/insight"
+    },
+    "sound_music_silence": {
+     "$ref": "#/$defs/insight"
+    },
+    "typography_hierarchy": {
+     "$ref": "#/$defs/insight"
+    },
+    "production_complexity": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "level",
+      "insight"
+     ],
+     "properties": {
+      "level": {
+       "enum": [
+        "Low",
+        "Medium",
+        "High",
+        "Unknown"
+       ]
+      },
+      "insight": {
+       "$ref": "#/$defs/insight"
+      }
+     }
+    }
+   }
+  },
+  "audience": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "comments_analysed",
+    "recurring_reactions",
+    "emotional_responses",
+    "purchase_intent",
+    "tagging_sharing",
+    "predictions"
+   ],
+   "properties": {
+    "comments_analysed": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 50
+    },
+    "recurring_reactions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/insight"
+     },
+     "minItems": 0,
+     "maxItems": 4
+    },
+    "emotional_responses": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/insight"
+     },
+     "minItems": 0,
+     "maxItems": 4
+    },
+    "purchase_intent": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/insight"
+     },
+     "minItems": 0,
+     "maxItems": 3
+    },
+    "tagging_sharing": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/insight"
+     },
+     "minItems": 0,
+     "maxItems": 3
+    },
+    "predictions": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/insight"
+     },
+     "minItems": 0,
+     "maxItems": 3
+    }
+   }
+  },
+  "lessons": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "technique",
+     "what_creator_did",
+     "timestamp",
+     "why_it_might_work",
+     "how_to_practise",
+     "difficulty"
+    ],
+    "properties": {
+     "technique": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+     },
+     "what_creator_did": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{1,2}:\\d{2}(-\\d{1,2}:\\d{2})?$"
+     },
+     "why_it_might_work": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "how_to_practise": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     },
+     "difficulty": {
+      "enum": [
+       "Easy",
+       "Medium",
+       "Hard"
+      ]
+     }
+    }
+   },
+   "minItems": 3,
+   "maxItems": 3
+  }
+ },
+ "$defs": {
+  "insight": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "basis",
+    "text",
+    "t",
+    "quote"
+   ],
+   "properties": {
+    "basis": {
+     "enum": [
+      "OBSERVED",
+      "EVIDENCED",
+      "INFERRED",
+      "RECOMMENDED",
+      "UNKNOWN"
+     ]
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1,
+     "maxLength": 400
+    },
+    "t": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{1,2}:\\d{2}(-\\d{1,2}:\\d{2})?$"
+    },
+    "quote": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 240
+    }
+   }
+  }
+ },
+ "if": {
+  "properties": {
+   "status": {
+    "const": "analysed"
+   }
+  }
+ },
+ "then": {
+  "required": [
+   "status",
+   "unavailable_reason",
+   "duration_seconds",
+   "language",
+   "summary",
+   "scenes",
+   "opening",
+   "closing",
+   "why_interesting",
+   "attention",
+   "psychology",
+   "execution",
+   "audience",
+   "lessons"
+  ],
+  "properties": {
+   "duration_seconds": {
+    "type": "integer"
+   }
+  }
+ },
+ "else": {
+  "properties": {
+   "unavailable_reason": {
+    "type": "string",
+    "minLength": 1
+   }
+  }
+ }
+}

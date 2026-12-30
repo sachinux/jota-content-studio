@@ -1,0 +1,26 @@
+# Governance and automation limits. Application limits, not Google quotas.
+# Environment overrides: JOTA_ANALYSIS_PER_DISCOVERY, JOTA_ANALYSIS_PER_DAY.
+automation:
+  enabled: true
+  per_discovery: 5
+  per_day: 15
+  max_attempts: 3
+  quota_pause_minutes: 60
+  stale_job_minutes: 15
+  retry_backoff_minutes: 3
+  fetch_comments: false
+  require_verified_pilot: true
+  reuse_days: 90
+  reuse_legacy: true
+models:
+  allowed: [gemini-3.5-flash, gemini-3.5-flash-lite]
+  paid_fallback: false
+  max_output_tokens: 20000
+video:
+  platforms: [youtube]
+  max_seconds: 180
+validation:
+  min_ready_sections: 14
+  min_partial_sections: 10
+  similarity_limit: 0.75
+  generic_min_words: 6

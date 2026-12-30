@@ -1,0 +1,5 @@
+Read the supplied JOTA Content Studio CLAUDE.md and its companion files. Build or adapt a local Mac app within one working day. Give a short plan then implement. Preserve existing data and unrelated work. If an older Reel Radar implementation exists, migrate carefully and keep old reviews readable.
+
+I choose a goal before generation. Each suggestion must justify one medium, static or video, and explain its intended effect. Follow the editorial rules and all 50 formats. Implement the manual link → packet → validated JSON → decision loop first. Provide an instruction I can use in Claude Code for the creative step without a paid AI API. Add optional YouTube discovery only after this works. No publishing, scraping, additional purchases or fake production data.
+
+Run Acceptance.md tests where possible, launch locally and report exact commands, verified behaviour, limitations and a five-minute walkthrough. Ask me only for genuinely blocking choices. No credentials in chat.

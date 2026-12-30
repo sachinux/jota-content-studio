@@ -1,0 +1,20 @@
+{
+  "session_id": "example-01",
+  "reference_id": "R1",
+  "status": "lesson",
+  "reaction": "I liked it but don’t know why",
+  "observations": [
+    "My note says the brother hides the biscuit, then slides the larger half back."
+  ],
+  "hypotheses": [
+    "The reversal may have made the gesture feel generous.",
+    "I may simply recognise my own sibling."
+  ],
+  "possible_goals": [
+    "Emotion — the small change in behaviour suggests affection."
+  ],
+  "lesson": "An action that contradicts an earlier gesture can show affection without dialogue.",
+  "transfer": "A flatmate claims the last chair and quietly moves it beside a tired friend.",
+  "exercise": "Imagine starting with the sharing and removing the first gesture.",
+  "question": "Does the ending still feel as warm?"
+}

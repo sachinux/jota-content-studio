@@ -1,0 +1,20 @@
+{
+  "packet_id": "TEST-01",
+  "goal": "emotion",
+  "product": "JOTA biscuits",
+  "feeling": "Affection",
+  "language": "Hinglish",
+  "audience": "Siblings",
+  "occasion": "Late-night snack",
+  "constraints": "Kitchen, phone, two people, existing props",
+  "truths": [
+    "JOTA biscuits are the chosen product"
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "viewing_notes": "Fictional test. One person quietly leaves the larger portion for another.",
+      "views": null
+    }
+  ]
+}

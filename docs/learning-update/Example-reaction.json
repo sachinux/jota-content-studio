@@ -1,0 +1,13 @@
+{
+  "session_id": "example-01",
+  "reference_id": "R1",
+  "status": "needs_observation",
+  "reaction": "I liked it but don’t know why",
+  "observations": [],
+  "hypotheses": [],
+  "possible_goals": [],
+  "lesson": null,
+  "transfer": null,
+  "exercise": "Replay the first two seconds on mute.",
+  "question": "What did you notice first?"
+}

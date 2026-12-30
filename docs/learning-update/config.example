@@ -1,0 +1,4 @@
+# Merge locally. Never commit a filled copy.
+YOUTUBE_API_KEY=
+APIFY_DATASET_ID=
+APIFY_TOKEN=

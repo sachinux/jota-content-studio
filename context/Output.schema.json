@@ -1,0 +1,597 @@
+{
+  "type": "object",
+  "required": [
+    "packet_id",
+    "goal",
+    "product",
+    "analyses",
+    "shortlist",
+    "ideas",
+    "recommended_id",
+    "decision_reason"
+  ],
+  "properties": {
+    "packet_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "goal": {
+      "enum": [
+        "awareness",
+        "attention",
+        "product_promotion",
+        "emotion"
+      ]
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "analyses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "evidence",
+          "observation",
+          "hypothesis",
+          "unknown"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "metadata",
+                "viewing_notes",
+                "transcript",
+                "footage"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "observation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "hypothesis": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "unknown": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 10,
+      "uniqueItems": true
+    },
+    "shortlist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "format_id",
+          "hook"
+        ],
+        "properties": {
+          "format_id": {
+            "type": "string",
+            "pattern": "^(0[1-9]|[1-4][0-9]|50)$"
+          },
+          "hook": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "maxItems": 5,
+      "uniqueItems": true
+    },
+    "ideas": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "source_ids",
+              "format_id",
+              "title",
+              "hook",
+              "emotion",
+              "why_goal",
+              "viewer_response",
+              "format_fit",
+              "truth_used",
+              "product_role",
+              "brand_cue",
+              "why_medium",
+              "caption",
+              "effort",
+              "props",
+              "check",
+              "medium",
+              "static"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              },
+              "format_id": {
+                "type": "string",
+                "pattern": "^(0[1-9]|[1-4][0-9]|50)$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "hook": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "emotion": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "why_goal": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "viewer_response": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "format_fit": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "truth_used": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "product_role": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "brand_cue": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "why_medium": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "caption": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "effort": {
+                "enum": [
+                  "easy",
+                  "moderate",
+                  "hard"
+                ]
+              },
+              "props": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "maxItems": 100,
+                "uniqueItems": true
+              },
+              "check": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "medium": {
+                "const": "static"
+              },
+              "static": {
+                "type": "object",
+                "required": [
+                  "headline",
+                  "focal_point",
+                  "layout",
+                  "light_and_colour",
+                  "alt_text"
+                ],
+                "properties": {
+                  "headline": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "focal_point": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "layout": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "light_and_colour": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "alt_text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "source_ids",
+              "format_id",
+              "title",
+              "hook",
+              "emotion",
+              "why_goal",
+              "viewer_response",
+              "format_fit",
+              "truth_used",
+              "product_role",
+              "brand_cue",
+              "why_medium",
+              "caption",
+              "effort",
+              "props",
+              "check",
+              "medium",
+              "video"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "maxItems": 10,
+                "uniqueItems": true
+              },
+              "format_id": {
+                "type": "string",
+                "pattern": "^(0[1-9]|[1-4][0-9]|50)$"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "hook": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "emotion": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "why_goal": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "viewer_response": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "format_fit": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "truth_used": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "product_role": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "brand_cue": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "why_medium": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "caption": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "effort": {
+                "enum": [
+                  "easy",
+                  "moderate",
+                  "hard"
+                ]
+              },
+              "props": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "minItems": 1,
+                "maxItems": 100,
+                "uniqueItems": true
+              },
+              "check": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "medium": {
+                "const": "video"
+              },
+              "video": {
+                "type": "object",
+                "required": [
+                  "duration_s",
+                  "shots",
+                  "music",
+                  "final_frame",
+                  "muted_story"
+                ],
+                "properties": {
+                  "duration_s": {
+                    "type": "integer",
+                    "minimum": 15,
+                    "maximum": 25
+                  },
+                  "shots": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "start_s",
+                        "end_s",
+                        "framing",
+                        "action",
+                        "words",
+                        "sound"
+                      ],
+                      "properties": {
+                        "start_s": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 25
+                        },
+                        "end_s": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 25
+                        },
+                        "framing": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "action": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "words": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "sound": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "minItems": 2,
+                    "maxItems": 24,
+                    "uniqueItems": true
+                  },
+                  "music": {
+                    "type": "object",
+                    "required": [
+                      "mood",
+                      "genre",
+                      "bpm_min",
+                      "bpm_max",
+                      "search_terms",
+                      "cues",
+                      "ambient_fallback"
+                    ],
+                    "properties": {
+                      "mood": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "genre": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      },
+                      "bpm_min": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 300
+                      },
+                      "bpm_max": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 300
+                      },
+                      "search_terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        "minItems": 2,
+                        "maxItems": 5,
+                        "uniqueItems": true
+                      },
+                      "cues": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "second",
+                            "kind",
+                            "action"
+                          ],
+                          "properties": {
+                            "second": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 25
+                            },
+                            "kind": {
+                              "enum": [
+                                "start",
+                                "change",
+                                "exit"
+                              ]
+                            },
+                            "action": {
+                              "type": "string",
+                              "minLength": 1,
+                              "pattern": "\\S"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "minItems": 3,
+                        "maxItems": 12,
+                        "uniqueItems": true
+                      },
+                      "ambient_fallback": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "\\S"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "final_frame": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "muted_story": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 0,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "recommended_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "decision_reason": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
